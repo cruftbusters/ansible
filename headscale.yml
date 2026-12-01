@@ -21,3 +21,12 @@
       ansible.builtin.apt:
         deb: "/tmp/headscale_{{ headscale_version }}_{{ headscale_arch }}.deb"
         state: present
+
+    - name: Render and deploy configuration file
+      ansible.builtin.template:
+        src: config.yaml.j2
+        dest: /etc/headscale/config.yaml
+        owner: root
+        group: root
+        mode: '0644'
+        backup: true
