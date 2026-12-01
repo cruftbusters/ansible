@@ -1,0 +1,23 @@
+---
+- name: Install Headscale
+  hosts: servers
+  become: true
+
+  vars:
+    headscale_version: "0.29.8"
+    headscale_arch_map:
+      x86_64: "amd64"
+      aarch64: "arm64"
+    headscale_arch: "{{ headscale_arch_map[ansible_architecture] | default('amd64') }}"
+
+  tasks:
+    - name: Download Headscale .deb package
+      ansible.builtin.get_url:
+        url: "https://github.com/juanfont/headscale/releases/download/v{{ headscale_version }}/headscale_{{ headscale_version }}_linux_{{ headscale_arch }}.deb"
+        dest: "/tmp/headscale_{{ headscale_version }}_{{ headscale_arch }}.deb"
+        mode: "0644"
+
+    - name: Install Headscale .deb package
+      ansible.builtin.apt:
+        deb: "/tmp/headscale_{{ headscale_version }}_{{ headscale_arch }}.deb"
+        state: present
