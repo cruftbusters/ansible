@@ -10,13 +10,13 @@
 #
 # https://myheadscale.example.com:443
 #
-server_url: http://127.0.0.1:8080
+server_url: https://headscale.cruftbusters.com:443
 
 # Address to listen to / bind to on the server
 #
 # For production:
 # listen_addr: 0.0.0.0:8080
-listen_addr: 127.0.0.1:8080
+listen_addr: 0.0.0.0:443
 
 # Address to listen to /metrics and /debug, you may want
 # to keep this endpoint private to your internal network
@@ -256,10 +256,10 @@ database:
 acme_url: https://acme-v02.api.letsencrypt.org/directory
 
 # Email to register with ACME provider
-acme_email: ""
+acme_email: "admin@cruftbusters.com"
 
 # Domain name to request a TLS certificate for:
-tls_letsencrypt_hostname: ""
+tls_letsencrypt_hostname: "headscale.cruftbusters.com"
 
 # Path to store certificates and metadata needed by
 # letsencrypt
@@ -320,7 +320,7 @@ policy:
 # all the fields under `dns` should be set to empty values.
 dns:
   # Whether to use MagicDNS
-  magic_dns: true
+  magic_dns: false
 
   # Defines the base domain to create the hostnames for MagicDNS.
   # This domain _must_ be different from the server_url domain.
@@ -466,7 +466,7 @@ taildrop:
   # Enable or disable Taildrop tailnet-wide. When disabled, headscale
   # withholds `https://tailscale.com/cap/file-sharing` from every
   # node's CapMap.
-  enabled: true
+  enabled: false
 
 # Default node auto-update behaviour. When enabled, every node's
 # CapMap carries `default-auto-update: [true]` so clients that have
