@@ -30,3 +30,11 @@
         group: root
         mode: '0644'
         backup: true
+      notify: Restart headscale
+
+  handlers:
+    - name: Restart headscale
+      ansible.builtin.systemd_service:
+        name: headscale
+        state: restarted
+
