@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "ansible",
+  "project_id": "ddf2d46d-74b5-4cf3-829b-22b2bc2ef467"
+}
