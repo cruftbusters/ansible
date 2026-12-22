@@ -29,3 +29,9 @@
         name: tailscale
         state: present
         update_cache: true
+
+    - name: Stop and disable tailscaled
+      ansible.builtin.systemd:
+        name: tailscaled
+        state: stopped
+        enabled: false
