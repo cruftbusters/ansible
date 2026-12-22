@@ -3,6 +3,9 @@
   hosts: workers
   become: true
 
+  vars:
+    base_url: "https://pkgs.tailscale.com/stable"
+
   tasks:
     - name: Install prerequisites
       ansible.builtin.apt:
@@ -14,13 +17,13 @@
 
     - name: Download Tailscale GPG key
       ansible.builtin.get_url:
-        url: "https://tailscale.com/stable/{{ ansible_distribution | lower }}/{{ ansible_distribution_release }}.noarmor.gpg"
+        url: "{{ base_url }}/{{ ansible_distribution | lower }}/{{ ansible_distribution_release }}.noarmor.gpg"
         dest: /usr/share/keyrings/tailscale-archive-keyring.gpg
         mode: "0644"
 
     - name: Add Tailscale APT repository
       ansible.builtin.get_url:
-        url: "https://tailscale.com/stable/{{ ansible_distribution | lower }}/{{ ansible_distribution_release }}.tailscale-keyring.list"
+        url: "{{ base_url }}/{{ ansible_distribution | lower }}/{{ ansible_distribution_release }}.tailscale-keyring.list"
         dest: /etc/apt/sources.list.d/tailscale.list
         mode: "0644"
 
