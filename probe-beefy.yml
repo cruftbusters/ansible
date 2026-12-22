@@ -1,0 +1,13 @@
+---
+- name: Probe Beefy
+  hosts: workers
+  gather_facts: false
+
+  tasks:
+    - name: Verify SSH and Python availability
+      ansible.builtin.ping:
+      register: ping_result
+
+    - name: Print probe status
+      ansible.builtin.debug:
+        msg: "Host {{ inventory_hostname }} responded: {{ ping_result.ping }}"
