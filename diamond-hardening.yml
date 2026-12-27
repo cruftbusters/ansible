@@ -1,0 +1,34 @@
+---
+- name: Harden SSH on diamond
+  hosts: diamond
+  become: true
+
+  tasks:
+    - name: Ensure main sshd_config includes drop-in directory
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^\s*Include\s+/etc/ssh/sshd_config\.d/\*\.conf'
+        line: 'Include /etc/ssh/sshd_config.d/*.conf'
+        insertat: BOF
+      register: include_line
+
+    - name: Deploy sshd hardening drop-in
+      ansible.builtin.copy:
+        src: ssh-hardening.conf
+        dest: /etc/ssh/sshd_config.d/00-hardening.conf
+        owner: root
+        group: root
+        mode: '0644'
+        backup: true
+      register: hardening_copy
+
+    - name: Validate sshd configuration
+      ansible.builtin.command: sshd -t
+      changed_when: false
+
+    - name: Restart ssh
+      ansible.builtin.systemd_service:
+        name: ssh
+        state: restarted
+      when: hardening_copy.changed or include_line.changed
+
